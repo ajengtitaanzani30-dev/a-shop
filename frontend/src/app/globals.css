@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --ashop-pink: #E9A0B5;
+  --ashop-rose: #C96F91;
+  --ashop-ivory: #F7F0E5;
+  --ashop-beige: #E8D9D6;
+  --ashop-white: #FFFFFF;
+  --ashop-text: #4A3940;
+  --ashop-muted: #7F6B72;
+  --font-poppins: 'Poppins', system-ui, -apple-system, sans-serif;
+  --font-inter: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@theme inline {
+  --color-primary-pink: #E9A0B5;
+  --color-rose-pink: #C96F91;
+  --color-ivory: #F7F0E5;
+  --color-soft-beige: #E8D9D6;
+  --color-dark-text: #4A3940;
+  --font-heading: var(--font-poppins), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+}
+
+body {
+  background-color: var(--ashop-ivory);
+  color: var(--ashop-text);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-poppins), system-ui, sans-serif;
+}
+
+.font-heading {
+  font-family: var(--font-poppins), system-ui, sans-serif;
+}
+
+.btn-font {
+  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-weight: 500;
+}
+
+.shadow-soft {
+  box-shadow: 0 10px 30px -10px rgba(74, 57, 64, 0.08), 0 4px 10px -4px rgba(201, 111, 145, 0.08);
+}
+
+.shadow-card-hover {
+  box-shadow: 0 18px 40px -14px rgba(201, 111, 145, 0.22), 0 8px 18px -8px rgba(74, 57, 64, 0.08);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}

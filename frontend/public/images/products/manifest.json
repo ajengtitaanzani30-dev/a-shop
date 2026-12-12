@@ -1,0 +1,243 @@
+{
+  "fashion": [
+    {
+      "file": "/images/products/fashion-1.webp",
+      "bytes": 96200,
+      "source_title": "Black Women's Gown"
+    },
+    {
+      "file": "/images/products/fashion-2.webp",
+      "bytes": 43422,
+      "source_title": "Corset Leather With Skirt"
+    },
+    {
+      "file": "/images/products/fashion-3.webp",
+      "bytes": 38722,
+      "source_title": "Corset With Black Skirt"
+    },
+    {
+      "file": "/images/products/fashion-4.webp",
+      "bytes": 68376,
+      "source_title": "Dress Pea"
+    },
+    {
+      "file": "/images/products/fashion-5.webp",
+      "bytes": 51308,
+      "source_title": "Marni Red & Black Suit"
+    },
+    {
+      "file": "/images/products/fashion-6.webp",
+      "bytes": 58970,
+      "source_title": "Blue Frock"
+    }
+  ],
+  "sepatu": [
+    {
+      "file": "/images/products/sepatu-1.webp",
+      "bytes": 59464,
+      "source_title": "Black & Brown Slipper"
+    },
+    {
+      "file": "/images/products/sepatu-2.webp",
+      "bytes": 65308,
+      "source_title": "Calvin Klein Heel Shoes"
+    },
+    {
+      "file": "/images/products/sepatu-3.webp",
+      "bytes": 64812,
+      "source_title": "Golden Shoes Woman"
+    },
+    {
+      "file": "/images/products/sepatu-4.webp",
+      "bytes": 53706,
+      "source_title": "Pampi Shoes"
+    },
+    {
+      "file": "/images/products/sepatu-5.webp",
+      "bytes": 51854,
+      "source_title": "Red Shoes"
+    },
+    {
+      "file": "/images/products/sepatu-6.webp",
+      "bytes": 69004,
+      "source_title": "Nike Air Jordan 1 Red And Black"
+    }
+  ],
+  "parfum": [
+    {
+      "file": "/images/products/parfum-1.webp",
+      "bytes": 16414,
+      "source_title": "Calvin Klein CK One"
+    },
+    {
+      "file": "/images/products/parfum-2.webp",
+      "bytes": 22800,
+      "source_title": "Chanel Coco Noir Eau De"
+    },
+    {
+      "file": "/images/products/parfum-3.webp",
+      "bytes": 31916,
+      "source_title": "Dior J'adore"
+    },
+    {
+      "file": "/images/products/parfum-4.webp",
+      "bytes": 26800,
+      "source_title": "Dolce Shine Eau de"
+    },
+    {
+      "file": "/images/products/parfum-5.webp",
+      "bytes": 14852,
+      "source_title": "Gucci Bloom Eau de"
+    },
+    {
+      "file": "/images/products/parfum-6.jpg",
+      "bytes": 188733,
+      "source_title": "Perfume"
+    }
+  ],
+  "skincare": [
+    {
+      "file": "/images/products/skincare-1.webp",
+      "bytes": 50128,
+      "source_title": "Attitude Super Leaves Hand Soap"
+    },
+    {
+      "file": "/images/products/skincare-2.webp",
+      "bytes": 44484,
+      "source_title": "Olay Ultra Moisture Shea Butter Body Wash"
+    },
+    {
+      "file": "/images/products/skincare-3.webp",
+      "bytes": 57812,
+      "source_title": "Vaseline Men Body and Face Lotion"
+    }
+  ],
+  "makeup": [
+    {
+      "file": "/images/products/makeup-1.webp",
+      "bytes": 63250,
+      "source_title": "Essence Mascara Lash Princess"
+    },
+    {
+      "file": "/images/products/makeup-2.webp",
+      "bytes": 37882,
+      "source_title": "Eyeshadow Palette with Mirror"
+    },
+    {
+      "file": "/images/products/makeup-3.webp",
+      "bytes": 38464,
+      "source_title": "Powder Canister"
+    },
+    {
+      "file": "/images/products/makeup-4.webp",
+      "bytes": 46306,
+      "source_title": "Red Lipstick"
+    },
+    {
+      "file": "/images/products/makeup-5.webp",
+      "bytes": 43736,
+      "source_title": "Red Nail Polish"
+    },
+    {
+      "file": "/images/products/makeup-6.jpg",
+      "bytes": 308157,
+      "source_title": "Summertime Smoky Eye Closeup"
+    }
+  ],
+  "rumah-tangga": [
+    {
+      "file": "/images/products/rumah-tangga-1.webp",
+      "bytes": 26724,
+      "source_title": "Bamboo Spatula"
+    },
+    {
+      "file": "/images/products/rumah-tangga-2.webp",
+      "bytes": 61952,
+      "source_title": "Black Aluminium Cup"
+    },
+    {
+      "file": "/images/products/rumah-tangga-3.webp",
+      "bytes": 58714,
+      "source_title": "Black Whisk"
+    },
+    {
+      "file": "/images/products/rumah-tangga-4.webp",
+      "bytes": 80434,
+      "source_title": "Boxed Blender"
+    },
+    {
+      "file": "/images/products/rumah-tangga-5.webp",
+      "bytes": 66572,
+      "source_title": "Carbon Steel Wok"
+    },
+    {
+      "file": "/images/products/rumah-tangga-6.webp",
+      "bytes": 50062,
+      "source_title": "Chopping Board"
+    }
+  ],
+  "makanan": [
+    {
+      "file": "/images/products/makanan-1.webp",
+      "bytes": 72920,
+      "source_title": "Apple"
+    },
+    {
+      "file": "/images/products/makanan-2.webp",
+      "bytes": 42250,
+      "source_title": "Beef Steak"
+    },
+    {
+      "file": "/images/products/makanan-3.webp",
+      "bytes": 78178,
+      "source_title": "Cat Food"
+    },
+    {
+      "file": "/images/products/makanan-4.webp",
+      "bytes": 35398,
+      "source_title": "Chicken Meat"
+    },
+    {
+      "file": "/images/products/makanan-5.webp",
+      "bytes": 51248,
+      "source_title": "Cooking Oil"
+    },
+    {
+      "file": "/images/products/makanan-6.webp",
+      "bytes": 46502,
+      "source_title": "Cucumber"
+    }
+  ],
+  "elektronik": [
+    {
+      "file": "/images/products/elektronik-1.webp",
+      "bytes": 173892,
+      "source_title": "Amazon Echo Plus"
+    },
+    {
+      "file": "/images/products/elektronik-2.webp",
+      "bytes": 55682,
+      "source_title": "Apple Airpods"
+    },
+    {
+      "file": "/images/products/elektronik-3.webp",
+      "bytes": 93266,
+      "source_title": "Apple AirPods Max Silver"
+    },
+    {
+      "file": "/images/products/elektronik-4.webp",
+      "bytes": 25044,
+      "source_title": "Apple Airpower Wireless Charger"
+    },
+    {
+      "file": "/images/products/elektronik-5.webp",
+      "bytes": 117054,
+      "source_title": "Apple HomePod Mini Cosmic Grey"
+    },
+    {
+      "file": "/images/products/elektronik-6.webp",
+      "bytes": 37254,
+      "source_title": "Apple iPhone Charger"
+    }
+  ]
+}
