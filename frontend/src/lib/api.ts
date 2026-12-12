@@ -1,5 +1,4 @@
-export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || 'https://a-shop-production.up.railway.app/api';
+export const API_BASE_URL = 'https://a-shop-production.up.railway.app/api';
 
 const TOKEN_KEY = 'ashop_token';
 
