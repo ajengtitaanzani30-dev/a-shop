@@ -4,11 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 
 Route::get('/', function () {
-    return response()->json([
-        'app' => 'A SHOP Marketplace API',
-        'tagline' => 'Everything You Need, All in One Place.',
-        'health' => url('/api/health'),
-    ]);
+    return response()->file(public_path('shop.html'));
 });
 
 // Fallback route for uploaded public storage files on Windows environments without symlink privileges
