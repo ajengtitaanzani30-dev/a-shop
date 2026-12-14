@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A SHOP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#3a1226;--muted:#7d5c6b;--rose:#d6336c;--rose-d:#b0214f;--blush:#fdeef2;--line:#f1d3dd;--bg:#fff9fa;--card:#fff}
+*{box-sizing:border-box;margin:0}
+body{font-family:Figtree,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',sans-serif}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;padding:12px 24px}
+.logo{font-size:26px;font-weight:800;color:var(--rose);letter-spacing:-.02em}
+header input{flex:1;max-width:520px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font:inherit}
+.cartbtn{margin-left:auto;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:600}
+main{max-width:1180px;margin:0 auto;padding:24px}
+.hero{background:var(--ink);color:#fff;border-radius:20px;padding:36px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.05;max-width:12ch;font-weight:800}
+.hero p{color:#f3c9d7;margin-top:10px}
+.timer{font-family:'Bricolage Grotesque';font-size:34px;font-weight:800;color:#ffd1e0}
+.timer small{display:block;font:500 14px Figtree;color:#f3c9d7}
+.vouchers{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.v{border:1.5px dashed var(--rose);border-radius:12px;padding:8px 14px;background:var(--blush);font-size:14px}
+.v b{color:var(--rose-d)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;padding:0;display:flex;flex-direction:column}
+.card img,.ph{width:100%;aspect-ratio:1;object-fit:cover;background:var(--blush)}
+.card div{padding:12px 14px}
+.card h3{font-size:16px;font-weight:600;margin-bottom:4px}
+.price{font-weight:600}.old{color:var(--muted);text-decoration:line-through;font-size:13px;margin-left:6px}
+.off{color:var(--rose-d);font-size:13px;font-weight:600}
+.meta{color:var(--muted);font-size:13px}
+.pager{display:flex;gap:10px;justify-content:center;align-items:center;margin:28px 0}
+.pager button,.btn{border:1px solid var(--ink);background:#fff;border-radius:999px;padding:9px 18px;font-weight:600}
+.btn.p{background:var(--rose);border-color:var(--rose);color:#fff}
+.pager button:disabled{opacity:.4;cursor:default}
+.msg{padding:40px;text-align:center;color:var(--muted)}
+dialog{border:0;border-radius:18px;padding:0;max-width:760px;width:calc(100% - 32px);color:var(--ink)}
+dialog::backdrop{background:rgba(58,18,38,.55)}
+.det{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px}
+.det img{width:100%;border-radius:12px;aspect-ratio:1;object-fit:cover}
+.det h2{font-size:26px;line-height:1.15;margin-bottom:6px}
+.opt{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.opt button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px}
+.opt button[aria-pressed=true]{border-color:var(--rose);background:var(--blush)}
+.x{float:right;margin:10px 14px;border:0;background:none;font-size:22px}
+aside{position:fixed;right:0;top:0;bottom:0;width:min(400px,100%);background:#fff;border-left:1px solid var(--line);transform:translateX(100%);transition:transform .2s;z-index:9;display:flex;flex-direction:column;padding:20px}
+aside.open{transform:none}
+.items{flex:1;overflow:auto}
+.it{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.it img{width:56px;height:56px;border-radius:8px;object-fit:cover}
+.it .q{margin-left:auto;white-space:nowrap}
+.row{display:flex;gap:8px;margin:10px 0}.row input{flex:1;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.tot{display:flex;justify-content:space-between;font-weight:600;margin:4px 0}
+@media(max-width:640px){.det{grid-template-columns:1fr}header{padding:10px 14px}.hero{padding:24px}}
+@media(prefers-reduced-motion:reduce){aside{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo">A SHOP</span>
+  <input id="q" type="search" placeholder="Cari parfum, skincare, sepatu…" aria-label="Cari produk">
+  <button class="cartbtn" id="cartbtn">Keranjang (<span id="cc">0</span>)</button>
+</header>
+<main>
+  <section class="hero">
+    <div><h1>Semua yang kamu butuh, satu tempat.</h1><p>Flash sale dari toko terverifikasi.</p></div>
+    <div class="timer" id="timer"><small>Flash sale berakhir dalam</small><span id="tt">--:--:--</span></div>
+  </section>
+  <div class="vouchers" id="vouchers"></div>
+  <div class="chips" id="chips"></div>
+  <div id="list" class="grid"></div>
+  <div class="pager"><button id="prev">Sebelumnya</button><span id="pg"></span><button id="next">Berikutnya</button></div>
+</main>
+
+<dialog id="dlg"><button class="x" id="dx" aria-label="Tutup">×</button><div class="det" id="det"></div></dialog>
+
+<aside id="cart" aria-label="Keranjang">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h2>Keranjang</h2><button class="x" id="cx" aria-label="Tutup keranjang" style="margin:0">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="row"><input id="vc" placeholder="Kode voucher"><button class="btn" id="va">Pakai</button></div>
+  <div class="meta" id="vmsg"></div>
+  <div class="tot"><span>Subtotal</span><span id="sub">Rp 0</span></div>
+  <div class="tot"><span>Diskon</span><span id="dis">Rp 0</span></div>
+  <div class="tot" style="font-size:18px"><span>Total</span><span id="total">Rp 0</span></div>
+  <button class="btn p" id="co" style="margin-top:10px">Checkout</button>
+</aside>
+
+<script>
+// Ganti jika alamat API berubah
+const API = "";
+const rp = n => "Rp " + Number(n||0).toLocaleString("id-ID");
+const img = u => !u ? "" : (u.startsWith("http") ? u : API + u);
+const $ = id => document.getElementById(id);
+const S = {cat:"", q:"", page:1, last:1, items:[], cart:[], vouchers:[], voucher:null, ends:null};
+try { S.cart = JSON.parse(localStorage.getItem("ashop-cart")||"[]"); } catch(e){}
+
+async function get(path){
+  const r = await fetch(API + "/api" + path, {headers:{Accept:"application/json"}});
+  if(!r.ok) throw new Error(r.status);
+  return r.json();
+}
+
+async function init(){
+  try{
+    const [cats, home] = await Promise.all([get("/categories"), get("/storefront/home")]);
+    S.vouchers = home.vouchers || [];
+    S.ends = home.flash_sale_ends_at;
+    $("vouchers").innerHTML = S.vouchers.map(v=>`<div class="v"><b>${v.code}</b> ${v.name}. Min. belanja ${rp(v.min_purchase)}</div>`).join("");
+    const list = [{slug:"",name:"Semua"}].concat(cats.categories||[]);
+    $("chips").innerHTML = list.map(c=>`<button class="chip" data-s="${c.slug}" aria-pressed="${c.slug===S.cat}">${c.name}</button>`).join("");
+    $("chips").onclick = e => { const b=e.target.closest(".chip"); if(!b) return; S.cat=b.dataset.s; S.page=1;
+      [...$("chips").children].forEach(x=>x.setAttribute("aria-pressed", x===b)); load(); };
+  }catch(e){ $("list").innerHTML = '<p class="msg">Tidak bisa memuat toko. Cek koneksi atau alamat API di bagian atas script.</p>'; return; }
+  tick(); setInterval(tick,1000); load(); renderCart();
+}
+
+async function load(){
+  $("list").innerHTML = '<p class="msg">Memuat produk…</p>';
+  const p = new URLSearchParams({page:S.page});
+  if(S.cat) p.set("category", S.cat);
+  if(S.q) p.set("search", S.q);
+  try{
+    const d = await get("/products?" + p);
+    S.last = d.last_page || 1;
+    S.items = (d.data||[]).filter(x => (!S.cat || x.category?.slug===S.cat) && (!S.q || x.name.toLowerCase().includes(S.q.toLowerCase())));
+    $("list").innerHTML = S.items.length ? S.items.map((x,i)=>`
+      <button class="card" data-i="${i}">
+        <img src="${img(x.primary_image)}" alt="${x.name}" loading="lazy">
+        <div><h3>${x.name}</h3>
+        <span class="price">${rp(x.effective_price)}</span>${x.discount_percentage?`<span class="old">${rp(x.price)}</span> <span class="off">-${x.discount_percentage}%</span>`:""}
+        <p class="meta">${x.seller_store?.name||""} · ${x.rating_avg} ★ · ${x.sold_count} terjual</p></div>
+      </button>`).join("") : '<p class="msg">Tidak ada produk yang cocok. Coba kata kunci atau kategori lain.</p>';
+    $("pg").textContent = `Halaman ${S.page} dari ${S.last}`;
+    $("prev").disabled = S.page<=1; $("next").disabled = S.page>=S.last;
+  }catch(e){ $("list").innerHTML = '<p class="msg">Produk gagal dimuat. Coba muat ulang halaman.</p>'; }
+}
+
+$("list").onclick = e => { const c=e.target.closest(".card"); if(c) openDetail(S.items[c.dataset.i]); };
+$("prev").onclick = () => { S.page--; load(); scrollTo(0,0); };
+$("next").onclick = () => { S.page++; load(); scrollTo(0,0); };
+let t; $("q").oninput = e => { clearTimeout(t); t=setTimeout(()=>{ S.q=e.target.value.trim(); S.page=1; load(); },350); };
+
+function openDetail(x){
+  const vs = x.variants||[]; let sel = 0;
+  const draw = () => {
+    const v = vs[sel]; const price = v?.price_override || x.effective_price;
+    $("det").innerHTML = `
+      <img src="${img(x.primary_image)}" alt="${x.name}">
+      <div><p class="meta">${x.category?.name||""} · ${x.seller_store?.name||""}, ${x.seller_store?.city||""}</p>
+      <h2>${x.name}</h2><p class="meta">${x.rating_avg} ★ (${x.review_count} ulasan) · ${x.sold_count} terjual</p>
+      <p style="margin:10px 0"><span class="price" style="font-size:22px">${rp(price)}</span>${x.discount_percentage&&!v?.price_override?`<span class="old">${rp(x.price)}</span>`:""}</p>
+      <p>${x.description}</p>
+      ${vs.length?`<div class="opt">${vs.map((a,i)=>`<button data-v="${i}" aria-pressed="${i===sel}">${[a.size,a.color].filter(Boolean).join(" · ")}</button>`).join("")}</div>`:""}
+      <p class="meta">Stok ${v?.stock ?? x.stock}</p>
+      <button class="btn p" id="add" style="margin-top:12px">Tambah ke keranjang</button></div>`;
+    $("det").querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{sel=+b.dataset.v;draw();});
+    $("add").onclick = () => { addCart(x, v, price); $("dlg").close(); $("cart").classList.add("open"); };
+  };
+  draw(); $("dlg").showModal();
+}
+$("dx").onclick = () => $("dlg").close();
+$("dlg").onclick = e => { if(e.target===$("dlg")) $("dlg").close(); };
+
+function addCart(x, v, price){
+  const key = x.id + "-" + (v?.id||0);
+  const f = S.cart.find(c=>c.key===key);
+  if(f) f.qty++; else S.cart.push({key, name:x.name, opt:v?[v.size,v.color].filter(Boolean).join(" · "):"", price, img:x.primary_image, qty:1});
+  renderCart();
+}
+function renderCart(){
+  localStorage.setItem("ashop-cart", JSON.stringify(S.cart));
+  $("cc").textContent = S.cart.reduce((a,c)=>a+c.qty,0);
+  $("items").innerHTML = S.cart.length ? S.cart.map((c,i)=>`
+    <div class="it"><img src="${img(c.img)}" alt=""><div><b>${c.name}</b><br><span class="meta">${c.opt}</span><br>${rp(c.price)}</div>
+    <div class="q"><button data-d="${i}" aria-label="Kurangi">−</button> ${c.qty} <button data-u="${i}" aria-label="Tambah">+</button></div></div>`).join("")
+    : '<p class="msg">Keranjang masih kosong. Pilih produk untuk mulai belanja.</p>';
+  const sub = S.cart.reduce((a,c)=>a+c.price*c.qty,0);
+  let dis = 0; const v = S.voucher;
+  if(v && sub>=v.min_purchase) dis = Math.min(v.discount_type==="percentage" ? sub*v.discount_value/100 : v.discount_value, v.max_discount||Infinity);
+  $("sub").textContent = rp(sub); $("dis").textContent = "− " + rp(dis); $("total").textContent = rp(sub-dis);
+}
+$("items").onclick = e => { const d=e.target.dataset.d, u=e.target.dataset.u;
+  if(u!==undefined) S.cart[u].qty++; else if(d!==undefined && --S.cart[d].qty<=0) S.cart.splice(d,1); renderCart(); };
+$("va").onclick = () => {
+  const code = $("vc").value.trim().toUpperCase(); const v = S.vouchers.find(x=>x.code===code);
+  S.voucher = v||null; renderCart();
+  const sub = S.cart.reduce((a,c)=>a+c.price*c.qty,0);
+  $("vmsg").textContent = !v ? "Kode voucher tidak ditemukan." : sub<v.min_purchase ? `Voucher ${v.code} butuh belanja minimal ${rp(v.min_purchase)}.` : `Voucher ${v.code} dipakai.`;
+};
+$("co").onclick = () => alert("Checkout membutuhkan login dan belum disambungkan di versi ini.");
+$("cartbtn").onclick = () => $("cart").classList.add("open");
+$("cx").onclick = () => $("cart").classList.remove("open");
+
+function tick(){
+  if(!S.ends) return; const s = Math.max(0, Math.floor((new Date(S.ends)-Date.now())/1000));
+  const p = n=>String(n).padStart(2,"0");
+  $("tt").textContent = `${p(Math.floor(s/3600))}:${p(Math.floor(s%3600/60))}:${p(s%60)}`;
+}
+init();
+</script>
+</body>
+</html>
